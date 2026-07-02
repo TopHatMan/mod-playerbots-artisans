@@ -1,0 +1,33 @@
+[worldserver]
+
+#
+#   mod-playerbot-artisans
+#   Crafter bots advertise their trade in chat, naming recipes they actually
+#   know. Ads are level-appropriate automatically (a bot only knows recipes its
+#   skill unlocked). Leveling is handled by the playerbot factory; this is the
+#   "act like part of the world" layer.
+#
+
+#   Master switch.  Default: 1
+PlayerbotArtisans.Enable = 1
+
+#   Seconds between batches of ads.  Default: 45
+PlayerbotArtisans.TickSeconds = 45
+
+#   Ads posted per batch (keep low to avoid Trade spam).  Default: 2
+PlayerbotArtisans.AdsPerTick = 2
+
+#   Minimum profession skill before a bot advertises.  Default: 100
+PlayerbotArtisans.MinSkill = 100
+
+#   How many recipes to name in one ad.  Default: 2
+PlayerbotArtisans.AdvertiseCount = 2
+
+#   Seconds before the same bot may advertise again.  Default: 900
+PlayerbotArtisans.PerBotCooldownSeconds = 900
+
+#   Post in the Trade channel.  Default: 1
+PlayerbotArtisans.UseTradeChannel = 1
+
+#   Also post in the bot's current zone General channel.  Default: 0
+PlayerbotArtisans.UseGeneralChannel = 0
