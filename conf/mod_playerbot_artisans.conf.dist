@@ -31,3 +31,27 @@ PlayerbotArtisans.UseTradeChannel = 1
 
 #   Also post in the bot's current zone General channel.  Default: 0
 PlayerbotArtisans.UseGeneralChannel = 0
+
+#
+#   ---- v0.2 ----
+#
+
+#   Post real clickable item/enchant links instead of plain [Text], so players
+#   can shift-click and inspect what's on offer.  Default: 1
+PlayerbotArtisans.UseItemLinks = 1
+
+#   Answer players who whisper a bot that advertised. The bot states its trade,
+#   its best recipes, and its terms. It does not yet take the order.
+#   Default: 1
+PlayerbotArtisans.AnswerWhispers = 1
+
+#   How many recipes a whisper reply lists.  Default: 5
+PlayerbotArtisans.WhisperRecipeCount = 5
+
+#   How long a bot remembers which profession it advertised, so a whisper gets
+#   an answer about the right trade. Seconds.  Default: 3600
+PlayerbotArtisans.WhisperMemorySeconds = 3600
+
+#   Rotate between several ad phrasings so a busy Trade channel doesn't read
+#   like one script talking to itself.  Default: 1
+PlayerbotArtisans.VaryAdWording = 1
