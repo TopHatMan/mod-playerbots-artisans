@@ -494,27 +494,30 @@ public:
     }
 };
 
-// NOTE: hook naming moved from OnChat to OnPlayerChat in recent AzerothCore.
-// If your core predates that rename, change the method name below to OnChat.
+// AzerothCore has no OnPlayerChat hook. The only chat hook that receives the
+// whisper target (Player* receiver) is OnPlayerCanUseChat — a bool permission
+// hook that fires as the whisper is sent. We only observe (to fire the bot's
+// reply) and always return true so the player's whisper is never blocked.
 class PlayerbotsArtisansChatScript : public PlayerScript
 {
 public:
     PlayerbotsArtisansChatScript() : PlayerScript("PlayerbotsArtisansChatScript") {}
 
-    void OnPlayerChat(Player* player, uint32 type, uint32 /*lang*/, std::string& /*msg*/, Player* receiver) override
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 /*lang*/, std::string& /*msg*/, Player* receiver) override
     {
         if (type != CHAT_MSG_WHISPER || !player || !receiver)
-            return;
+            return true;
         if (!PBArtisans::ShouldAnswer(receiver))
-            return;
+            return true;
         if (GET_PLAYERBOT_AI(player))
-            return;                       // bot-to-bot whispers stay quiet
+            return true;                       // bot-to-bot whispers stay quiet
 
         std::string const reply = PBArtisans::ComposeWhisperReply(receiver);
         if (reply.empty())
-            return;
+            return true;
 
         receiver->Whisper(reply, LANG_UNIVERSAL, player);
+        return true;
     }
 };
 
