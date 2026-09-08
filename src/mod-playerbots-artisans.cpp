@@ -41,9 +41,16 @@
 #include <unordered_map>
 #include <vector>
 
- // Coordinate with the rest of the active-world system: don't advertise a bot
- // that's currently reserved (in a dungeon run, raid sim, or world-PvP event).
-#include "BotActivityRegistry.h"
+// Canonical reservation bus lives in mod-playerbots (BotActivityMgr).
+#include "BotActivityMgr.h"
+
+namespace BotActivity
+{
+    inline bool IsReserved(uint32 guidLow)
+    {
+        return BotActivityMgr::IsReserved(guidLow);
+    }
+}
 
 namespace PBArtisans
 {
